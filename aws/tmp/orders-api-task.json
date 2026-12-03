@@ -1,0 +1,50 @@
+{
+    "volumes":  [
+                    {
+                        "name":  "data",
+                        "efsVolumeConfiguration":  {
+                                                       "fileSystemId":  "fs-0453cd8a72cd56bee",
+                                                       "authorizationConfig":  {
+                                                                                   "iam":  "DISABLED",
+                                                                                   "accessPointId":  "fsap-06fc747fce955236b"
+                                                                               },
+                                                       "transitEncryption":  "ENABLED"
+                                                   }
+                    }
+                ],
+    "networkMode":  "awsvpc",
+    "cpu":  "256",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "orders-api",
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-region":  "us-east-1",
+                                                                              "awslogs-stream-prefix":  "ecs",
+                                                                              "awslogs-group":  "/ecs/orders-api"
+                                                                          }
+                                                          },
+                                     "mountPoints":  [
+                                                         {
+                                                             "sourceVolume":  "data",
+                                                             "containerPath":  "/data"
+                                                         }
+                                                     ],
+                                     "essential":  true,
+                                     "image":  "368003223363.dkr.ecr.us-east-1.amazonaws.com/orders-api:latest",
+                                     "portMappings":  [
+                                                          {
+                                                              "protocol":  "tcp",
+                                                              "containerPort":  8002
+                                                          }
+                                                      ]
+                                 }
+                             ],
+    "family":  "orders-api",
+    "executionRoleArn":  "arn:aws:iam::368003223363:role/ecsTaskExecutionRole",
+    "memory":  "512"
+}
